@@ -29,13 +29,12 @@ Sharing an ultrawide or high-resolution monitor in a video call gives participan
 ### Homebrew
 
 ```sh
-brew tap elliemoo/spotlite https://github.com/elliemoo/Spotlite.git
-brew install --cask spotlite
+brew install --cask elliemoo/spotlite/spotlite
 ```
 
 Spotlite isn't signed with an Apple Developer ID yet, so if macOS blocks the first
 launch, right-click the app and choose **Open** (or install with
-`brew install --cask --no-quarantine spotlite`).
+`brew install --cask --no-quarantine elliemoo/spotlite/spotlite`).
 
 ### Direct download
 
