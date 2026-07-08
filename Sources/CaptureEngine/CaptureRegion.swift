@@ -17,6 +17,20 @@ public struct CaptureRegion: Equatable, Sendable {
         self.rect = rect.standardized
     }
 
+    /// Builds a region from a click-drag constrained to an aspect ratio (width/height),
+    /// e.g. 16.0/9.0. The larger drag dimension wins; the drag direction is preserved.
+    public init(from start: CGPoint, to end: CGPoint, aspectRatio: CGFloat) {
+        let dx = end.x - start.x
+        let dy = end.y - start.y
+        let width = max(abs(dx), abs(dy) * aspectRatio)
+        let height = width / aspectRatio
+        let constrainedEnd = CGPoint(
+            x: start.x + (dx < 0 ? -width : width),
+            y: start.y + (dy < 0 ? -height : height)
+        )
+        self.init(from: start, to: constrainedEnd)
+    }
+
     /// Builds a region from the two corners of a click-drag, in any order.
     public init(from start: CGPoint, to end: CGPoint) {
         self.init(rect: CGRect(

@@ -10,19 +10,37 @@ Sharing an ultrawide or high-resolution monitor in a video call gives participan
 
 ## How it works
 
-1. Draw a capture region by click-dragging, like taking a screenshot — but the selection is persistent.
-2. Spotlite mirrors that region live into a standalone window.
+1. Draw a capture region by click-dragging, like taking a screenshot — but the selection is persistent. Hold **⇧** to lock the selection to 16:9, and watch the live size readout as you drag.
+2. Spotlite mirrors that region live into a standalone window, and draws a green "on air" border around the zone so you always know what viewers can see (the border never appears in the share).
 3. In your conferencing app, share the **Spotlite** window instead of your display.
-4. Resize, move, or re-draw the region at any time.
+4. Re-draw the region at any time — from the main window or the menu bar icon.
 
 ## Status
 
-🚧 **Early development.** The project scaffold, region geometry, and app shell exist; live capture (ScreenCaptureKit), the selection overlay, and the mirror pipeline are in progress. Not yet usable.
+🚧 **Early development.** Working now: click-drag region selection (with ⇧ 16:9 lock and size readout), live ScreenCaptureKit capture, the shareable mirror window, an on-air zone border, and a menu bar quick-access item. Rough edges remain (single-display selection per drag, no region move/resize after capture, unsigned builds only).
 
 ## Requirements
 
 - macOS 14 (Sonoma) or later
 - Screen Recording permission (System Settings → Privacy & Security → Screen Recording)
+
+## Install
+
+### Homebrew
+
+```sh
+brew tap elliemoo/spotlite https://github.com/elliemoo/Spotlite.git
+brew install --cask spotlite
+```
+
+Spotlite isn't signed with an Apple Developer ID yet, so if macOS blocks the first
+launch, right-click the app and choose **Open** (or install with
+`brew install --cask --no-quarantine spotlite`).
+
+### Direct download
+
+Grab `Spotlite-<version>.zip` from the [releases page](https://github.com/elliemoo/Spotlite/releases),
+unzip, and drag `Spotlite.app` into `/Applications`.
 
 ## Building
 

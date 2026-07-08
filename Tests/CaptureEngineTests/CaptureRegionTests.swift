@@ -21,6 +21,28 @@ final class CaptureRegionTests: XCTestCase {
         XCTAssertEqual(region.rect, CGRect(x: 50, y: 60, width: 50, height: 40))
     }
 
+    // MARK: - Aspect-constrained drags
+
+    func testAspectConstrainedDragWideDominant() {
+        // 160pt across, only 10pt down, locked to 16:9 → height follows width.
+        let region = CaptureRegion(from: .zero, to: CGPoint(x: 160, y: 10), aspectRatio: 16.0 / 9.0)
+        XCTAssertEqual(region.rect.width, 160)
+        XCTAssertEqual(region.rect.height, 90)
+    }
+
+    func testAspectConstrainedDragTallDominant() {
+        // 10pt across, 90pt down, locked to 16:9 → width follows height.
+        let region = CaptureRegion(from: .zero, to: CGPoint(x: 10, y: 90), aspectRatio: 16.0 / 9.0)
+        XCTAssertEqual(region.rect.width, 160)
+        XCTAssertEqual(region.rect.height, 90)
+    }
+
+    func testAspectConstrainedDragPreservesDirection() {
+        // Dragging up-left from (200, 200) must grow the rect up-left, not down-right.
+        let region = CaptureRegion(from: CGPoint(x: 200, y: 200), to: CGPoint(x: 40, y: 190), aspectRatio: 16.0 / 9.0)
+        XCTAssertEqual(region.rect, CGRect(x: 40, y: 110, width: 160, height: 90))
+    }
+
     // MARK: - Validity
 
     func testTinyDragIsInvalid() {
